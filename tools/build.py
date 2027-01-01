@@ -49,7 +49,7 @@ def header(prefix, current):
     home = prefix if prefix else "./"
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap header-in">
-<a class="brand" href="{home}" aria-label="SwiftHaul home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 44 44"><path d="M8 30c8-16 20-4 28-16" fill="none" stroke="#ffb020" stroke-width="6" stroke-linecap="round"/><path d="M8 37c10-7 18-7 28-14" fill="none" stroke="#2dd4ee" stroke-width="4" stroke-linecap="round"/></svg></span><span class="brand-text">SwiftHaul<small>Transport &amp; Distribution</small></span></a>
+<a class="brand" href="{home}" aria-label="SwiftHaul home"><span class="brand-mark" aria-hidden="true"><img class="logo-dark" src="{prefix}assets/logo-dark.webp" alt="" width="1090" height="1165"><img class="logo-light" src="{prefix}assets/logo-light.webp" alt="" width="1165" height="1165"></span><span class="brand-text">SwiftHaul<small>Transport &amp; Distribution</small></span></a>
 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
 <nav id="site-nav" class="site-nav" aria-label="Main">{links}</nav>
 <div class="header-actions"><button class="theme-toggle" type="button" aria-label="Switch colour theme">Theme</button>
@@ -65,7 +65,7 @@ def footer(prefix):
     nav = "".join(f'<li><a href="{prefix}{s}/">{n}</a></li>' for s, n in NAV)
     net = "".join(f"<li><strong>{n}</strong><span>{r}</span></li>" for n, r in NETWORK)
     return f'''<footer class="site-footer"><div class="wrap footer-grid">
-<div><a class="brand" href="{home}"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 44 44"><path d="M8 30c8-16 20-4 28-16" fill="none" stroke="#ffb020" stroke-width="6" stroke-linecap="round"/><path d="M8 37c10-7 18-7 28-14" fill="none" stroke="#2dd4ee" stroke-width="4" stroke-linecap="round"/></svg></span><span class="brand-text">SwiftHaul<small>Transport &amp; Distribution</small></span></a>
+<div><a class="brand" href="{home}"><span class="brand-mark" aria-hidden="true"><img class="logo-dark" src="{prefix}assets/logo-dark.webp" alt="" width="1090" height="1165"><img class="logo-light" src="{prefix}assets/logo-light.webp" alt="" width="1165" height="1165"></span><span class="brand-text">SwiftHaul<small>Transport &amp; Distribution</small></span></a>
 <p>Planned transport and distribution for Bangladesh. Live service details stay Not stated until confirmed.</p><div class="footer-status"><span>Planning stage</span><span>Coverage: Not stated</span><span>Prices: Not stated</span></div></div>
 <nav aria-label="Footer"><h2>Explore</h2><ul>{nav}<li><a href="{prefix}about/">About</a></li><li><a href="{prefix}contact/">Contact</a></li></ul></nav>
 <div><h2>Network</h2><ul class="network">{net}</ul>
@@ -307,8 +307,8 @@ def render(slug):
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{BASE}{route}">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="{BASE}/assets/social-preview.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{BASE}/assets/social-preview.png">
+<link rel="icon" href="{prefix}assets/favicon.png" type="image/png">
 <link rel="preload" as="image" href="{prefix}assets/hero-dark.webp"><link rel="preload" as="image" href="{prefix}assets/hero-light.webp">
 <link rel="stylesheet" href="{prefix}assets/tokens.css">
 <link rel="stylesheet" href="{prefix}assets/site.css">
@@ -345,7 +345,7 @@ a{color:var(--accent)}svg{max-width:100%}.wrap{width:min(var(--max),calc(100% - 
 .header-in{display:flex;align-items:center;gap:1.4rem;min-height:78px}
 .brand{display:flex;gap:.7rem;align-items:center;color:var(--text);text-decoration:none;font-weight:900;font-size:1.45rem;line-height:1;letter-spacing:-.02em}
 .brand small{display:block;font-size:.56rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:.35rem;font-weight:700}
-.brand-mark{width:46px;height:46px;flex:none}.brand-mark svg{width:100%;height:100%}
+.brand-mark{width:48px;height:48px;flex:none;border-radius:12px;overflow:hidden;display:block}.brand-mark img{width:100%;height:100%;object-fit:cover;display:block}.logo-light{display:none!important}[data-theme=light] .logo-light{display:block!important}[data-theme=light] .logo-dark{display:none!important}
 .site-nav{display:flex;gap:1.35rem;margin-left:auto}.site-nav a{color:var(--text);text-decoration:none;font-weight:600;padding:.65rem .1rem}
 .site-nav a[aria-current=page]{box-shadow:inset 0 -3px var(--amber)}
 .header-actions{display:flex;gap:.6rem;align-items:center}.nav-toggle{display:none}
