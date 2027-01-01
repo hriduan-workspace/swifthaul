@@ -124,6 +124,6 @@ with tempfile.TemporaryDirectory() as tmp:
 
 all_text="".join((ROOT/(s+"/index.html" if s else "index.html")).read_text() for s in ["","services","fleet","tracking","warehousing","routes","pricing","support","about","contact"])
 check("old foundation name zero", "Omor Foundation" not in all_text and "omor-foundation" not in all_text)
-check("no direct foundation link", "farzan-foundation" not in all_text)
+check("no direct foundation link", "farzana-foundation" not in all_text and "Farzana Foundation" not in all_text)
 print(f"\n{len(FAIL)} failures")
 sys.exit(1 if FAIL else 0)
