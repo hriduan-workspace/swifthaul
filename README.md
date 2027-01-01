@@ -22,7 +22,7 @@ The rebuild follows the approved Highway Command concept structure:
 
 - Header with SwiftHaul mark and Services and Fleet and Tracking and Warehousing and Routes and Pricing and Support navigation and amber Get a quote action
 - Hero with Move goods. Keep promises. headline and Book a shipment and Track delivery actions
-- Highway scene with planning route diagram and route status card
+- Photographic highway hero in dark and light variants with planning route diagram overlay and route status card
 - What we do section with eight service cards in a four column grid
 - Honest planning status strip
 - Shared network footer with sister companies and roles

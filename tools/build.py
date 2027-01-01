@@ -112,33 +112,37 @@ def strip():
 <div><dd>Not stated</dd><dt>Prices</dt></div><div class="strip-live"><span class="dot" aria-hidden="true"></span>Planning stage</div></dl>
 </div></section>'''
 
+def map_overlay():
+    return """<div class="map-overlay" role="img" aria-label="Planning route diagram over the highway scene. Live coverage is not stated.">
+<svg viewBox="0 0 360 380" aria-hidden="true">
+<path class="map-shape" d="M150 18 228 6 282 58 262 118 300 176 252 282 196 348 158 288 118 310 108 228 70 176 108 112 128 48Z"/>
+<path class="route-line cyan" d="M118 262 C150 205 168 175 186 128 S244 62 268 46"/>
+<path class="route-line amber" d="M118 262 C172 248 222 238 252 214"/>
+<path class="route-line cyan" d="M186 128 C214 168 234 190 252 214"/>
+<g class="nodes"><circle cx="118" cy="262" r="6"/><circle cx="186" cy="128" r="10"/><circle cx="268" cy="46" r="6"/><circle cx="252" cy="214" r="6"/><circle cx="140" cy="182" r="5"/></g>
+<g class="map-labels"><text x="88" y="292">Khulna</text><text x="162" y="108">Dhaka</text><text x="238" y="32">Sylhet</text><text x="206" y="244">Chattogram</text><text x="88" y="172">Rajshahi</text></g>
+</svg>
+<p class="net-pill"><span class="dot" aria-hidden="true"></span>Planning network. Routes: Not stated.</p>
+</div>"""
+
 def home(prefix):
     return f'''<section class="hero"><div class="wrap hero-grid">
 <div class="hero-copy"><p class="eyebrow"><span aria-hidden="true">—</span> Transport and distribution for Bangladesh</p>
 <h1>Move goods.<br>Keep <em>promises.</em></h1>
-<p class="lede">Nationwide distribution is planned for farms and supershops and restaurants and boutiques and growing businesses. Every route and price on this site stays honest until confirmation lands.</p>
+<p class="lede">Nationwide distribution is planned for farms and supershops and restaurants and boutiques and growing businesses.</p>
 <div class="actions"><a class="btn btn-amber" href="{prefix}pricing/">Book a shipment <span aria-hidden="true">-&gt;</span></a>
 <a class="btn btn-ghost" href="{prefix}tracking/">Track delivery</a></div>
 <ul class="truth-row"><li>Planning stage</li><li>Coverage: Not stated</li><li>Prices: Not stated</li></ul></div>
-{hero_visual()}
+<div class="hero-side">{map_overlay()}
+<div class="status-card"><p class="status-tag">Route status</p><strong>Not stated</strong>
+<span>No live shipment record is shown on this planning website.</span>
+<div class="progress" aria-hidden="true"><i></i></div><span class="status-foot">Confirmed routes will replace this card.</span></div>
+</div>
 </div></section>
-<section class="section"><div class="wrap"><p class="eyebrow">What we do</p>
+<section class="section services-section"><div class="wrap"><p class="eyebrow">What we do</p>
 <div class="section-head"><h2>Built for every kind of load.</h2><a href="{prefix}services/">View all services -&gt;</a></div>
 <div class="grid cards">{cards(prefix)}</div></div></section>
-{strip()}
-<section class="section"><div class="wrap split"><div><p class="eyebrow">How booking should feel</p>
-<h2>Clear steps before any wheel turns.</h2><p class="lede">A calm sequence protects the sender and the receiver and the driver. Nothing moves on a guess.</p></div>
-<ol class="steps"><li><strong>Share the load.</strong><span>Pickup point and drop point and goods type and weight and timing need.</span></li>
-<li><strong>Confirm the route.</strong><span>SwiftHaul confirms whether the route is served. Unconfirmed routes stay Not stated.</span></li>
-<li><strong>Confirm the quote.</strong><span>The final quote is settled before dispatch. No price appears before confirmation.</span></li>
-<li><strong>Track from real records.</strong><span>Status updates flow from real shipment records only.</span></li></ol></div></section>
-<section class="section alt"><div class="wrap"><p class="eyebrow">Sister company flows</p><h2>Delivery links inside the design.</h2>
-<div class="grid flows">
-<article class="card"><h3>Fawzia Agro</h3><p>Planned farm goods movement toward buyers and shops and restaurants.</p></article>
-<article class="card"><h3>DailyBasket</h3><p>Planned supershop replenishment with customer delivery support.</p></article>
-<article class="card"><h3>Saffron Dine</h3><p>Planned restaurant supply movement with care for fresh goods.</p></article>
-<article class="card"><h3>Prianta Boutique</h3><p>Planned boutique stock movement with customer delivery support.</p></article>
-</div><p class="note">Live links arrive after each sister website is approved and verified.</p></div></section>'''
+{strip()}'''
 
 def page_hero(prefix, slug, eyebrow, title, lede):
     return f'''<section class="page-hero"><div class="wrap">
@@ -182,7 +186,7 @@ def inner(prefix, slug):
     if slug == "routes":
         return page_hero(prefix, slug, "Routes", "Routes first.<br>Claims after proof.",
             "Coverage is Not stated. City names in the planning diagram mark corridors to test. They do not prove live service.") + f'''
-<section class="section"><div class="wrap split">{hero_visual()}
+<section class="section"><div class="wrap split"><div class="route-panel">{map_overlay()}</div>
 <div><h2>Published after confirmation</h2><ul class="checklist">
 <li>Confirmed pickup areas</li><li>Confirmed drop areas</li><li>Confirmed hub points</li>
 <li>Confirmed service days</li><li>Confirmed weight and size limits</li><li>Confirmed cold chain limits</li></ul>
@@ -311,9 +315,20 @@ button,input{font:inherit}.theme-toggle,.nav-toggle{min-height:44px;border:1px s
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:50px;padding:.8rem 1.4rem;border-radius:11px;font-weight:800;text-decoration:none;border:1px solid var(--border)}
 .btn-amber{background:linear-gradient(180deg,#ffb93e,var(--amber));color:var(--on-amber)!important;border-color:transparent;box-shadow:0 10px 26px rgba(245,166,35,.28)}
 .btn-ghost{background:color-mix(in srgb,var(--surface) 70%,transparent);color:var(--text)!important}
-.hero{padding:clamp(2.6rem,5vw,4.6rem) 0 clamp(3rem,6vw,5.5rem);background:radial-gradient(1000px 520px at 88% 0%,color-mix(in srgb,var(--cyan) 14%,transparent),transparent 60%),linear-gradient(180deg,var(--hero-a),var(--hero-b));border-bottom:1px solid var(--border);overflow:hidden}
+.hero{position:relative;padding:clamp(3.2rem,6vw,5.6rem) 0 clamp(3.4rem,6vw,5.8rem);border-bottom:1px solid var(--border);overflow:hidden;background:#06080b url("hero-dark.webp") center right/cover no-repeat}
+[data-theme=light] .hero{background:#f7ecd4 url("hero-light.webp") center right/cover no-repeat}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,7,11,.94) 0%,rgba(4,7,11,.86) 34%,rgba(4,7,11,.38) 58%,rgba(4,7,11,.05) 82%)}
+[data-theme=light] .hero:before{background:linear-gradient(90deg,rgba(250,246,238,.97) 0%,rgba(250,246,238,.9) 34%,rgba(250,246,238,.42) 58%,rgba(250,246,238,.04) 84%)}
+.hero .wrap{position:relative;z-index:1}
+.hero-copy{max-width:620px}
+.hero-side{position:relative;min-height:480px}
+.map-overlay{position:absolute;top:-1.4rem;right:2%;width:min(360px,72%)}
+.map-overlay svg{width:100%;height:auto;filter:drop-shadow(0 18px 34px rgba(0,0,0,.35))}
+.route-panel{position:relative;background:var(--surface-2);border:1px solid var(--border);border-radius:24px;min-height:430px;overflow:hidden}
+.route-panel .map-overlay{top:1rem;right:50%;transform:translateX(50%)}
+.services-section{padding-top:clamp(2.6rem,5vw,4.2rem)}
 .page-hero{padding:clamp(3rem,6vw,5.5rem) 0;background:radial-gradient(900px 460px at 88% 0%,color-mix(in srgb,var(--amber) 14%,transparent),transparent 60%),linear-gradient(180deg,var(--hero-a),var(--hero-b));border-bottom:1px solid var(--border)}
-.hero-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(2rem,4vw,4rem);align-items:center}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(2rem,4vw,4rem);align-items:center}
 .eyebrow{color:var(--cyan);font-weight:900;letter-spacing:.17em;text-transform:uppercase;font-size:.76rem;margin:0 0 .8rem}
 h1{font-size:clamp(3.2rem,6.4vw,6rem);line-height:.98;letter-spacing:-.045em;margin:.2rem 0 1.3rem;font-weight:900}
 h1 em{color:var(--accent);font-style:normal}h2{font-size:clamp(1.9rem,3.6vw,3.1rem);line-height:1.06;letter-spacing:-.03em;margin:.2rem 0 1rem}
@@ -339,9 +354,9 @@ h3{margin:.7rem 0 .35rem;font-size:1.06rem}.lede{font-size:clamp(1.02rem,1.6vw,1
 .truck circle{fill:#14171c;stroke:#cfd8e0;stroke-width:3}
 .truck .truck-window{fill:#223041}.truck .truck-mark{fill:none;stroke:#f5a623;stroke-width:5;stroke-linecap:round}
 .lights circle{fill:#ffd27a}
-.net-pill{position:absolute;top:1rem;right:1rem;margin:0;display:flex;gap:.5rem;align-items:center;background:color-mix(in srgb,var(--surface) 88%,transparent);border:1px solid var(--border);border-radius:999px;padding:.45rem .9rem;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.net-pill{position:absolute;top:.4rem;right:-.4rem;margin:0;display:flex;gap:.5rem;align-items:center;background:color-mix(in srgb,var(--surface) 88%,transparent);border:1px solid var(--border);border-radius:999px;padding:.45rem .9rem;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
 .dot{width:9px;height:9px;border-radius:50%;background:#22c55e;flex:none}
-.status-card{position:absolute;right:1.2rem;bottom:1.2rem;width:min(300px,calc(100% - 2.4rem));background:color-mix(in srgb,var(--surface) 94%,transparent);border:1px solid var(--border);border-radius:18px;padding:1.1rem 1.2rem;backdrop-filter:blur(10px)}
+.status-card{position:absolute;right:0;bottom:0;width:min(300px,calc(100% - 2.4rem));background:color-mix(in srgb,var(--surface) 94%,transparent);border:1px solid var(--border);border-radius:18px;padding:1.1rem 1.2rem;backdrop-filter:blur(10px)}
 .status-tag{margin:0;color:var(--cyan);text-transform:uppercase;font-size:.7rem;font-weight:900;letter-spacing:.14em}
 .status-card strong{display:block;font-size:1.45rem;margin:.25rem 0}.status-card span{color:var(--muted);font-size:.92rem}
 .progress{height:6px;border-radius:99px;background:var(--border);margin:.8rem 0 .5rem;overflow:hidden}
@@ -350,15 +365,15 @@ h3{margin:.7rem 0 .35rem;font-size:1.06rem}.lede{font-size:clamp(1.02rem,1.6vw,1
 .section-head{display:flex;justify-content:space-between;align-items:end;gap:1rem}
 .section-head a{font-weight:800;text-decoration:none;white-space:nowrap}
 .grid{display:grid;gap:1rem}.cards{grid-template-columns:repeat(4,1fr)}.cards.three{grid-template-columns:repeat(3,1fr)}.flows{grid-template-columns:repeat(4,1fr)}
-.card{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem;min-height:190px}
+.card{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.35rem 1.4rem 2.4rem;min-height:178px}
 .card p{color:var(--muted);margin:.3rem 0}.icon{width:34px;height:34px}.icon.amber{color:var(--accent)}.icon.cyan{color:var(--cyan)}
 .card-link{position:absolute;right:1.2rem;bottom:1rem;font-weight:900;text-decoration:none;color:var(--muted)}
 .note{color:var(--muted)}
-.strip{background:var(--surface);border-block:1px solid var(--border);padding:1.8rem 0}
+.strip{background:linear-gradient(90deg,var(--surface-2),var(--surface));border-block:1px solid var(--border);padding:1.7rem 0;margin-bottom:clamp(2.6rem,5vw,4.5rem)}
 .strip-grid{display:grid;grid-template-columns:1.15fr 1.6fr;gap:2.5rem;align-items:center}
 .strip-note{display:flex;gap:1rem}.info{display:grid;place-items:center;width:30px;height:30px;flex:none;border:1.6px solid var(--muted);border-radius:50%;font-weight:800;color:var(--muted)}
 .strip h2{font-size:1.15rem;margin:0 0 .3rem}.strip p{color:var(--muted);margin:0}
-.strip dl{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:0;align-items:center}
+.strip dl{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:0;align-items:center}.strip dl>div{border-left:1px solid var(--border);padding-left:1.4rem}
 .strip dd{margin:0;font-size:1.5rem;font-weight:900}.strip dt{color:var(--muted);font-size:.85rem}
 .strip-live{display:flex;gap:.55rem;align-items:center;font-weight:750}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:start}
@@ -388,14 +403,14 @@ h3{margin:.7rem 0 .35rem;font-size:1.06rem}.lede{font-size:clamp(1.02rem,1.6vw,1
 .share-btn{min-height:40px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);border-radius:999px;padding:.4rem .9rem;cursor:pointer;font-weight:700}
 .footer-base{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:1px solid var(--border);margin-top:2rem;padding-top:1rem}
 @media(max-width:1180px){.site-nav{gap:.95rem}.cards,.flows{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:1024px){.hero-grid,.split,.strip-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}.hero-visual{min-height:460px}}
+@media(max-width:1024px){.hero-grid,.split,.strip-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}.hero-side{min-height:460px}}
 @media(max-width:900px){.header-in{flex-wrap:wrap;padding:.7rem 0;gap:.6rem}.nav-toggle{display:block;margin-left:auto}
 .site-nav{display:none;width:100%;flex-direction:column;order:4;margin-left:0}.site-nav.open{display:flex}
 .header-actions .btn{display:none}.theme-toggle{padding:.5rem .75rem}}
 @media(max-width:760px){.cards,.cards.three,.flows,.footer-grid{grid-template-columns:1fr}
 .strip dl{grid-template-columns:1fr 1fr}.service-row{grid-template-columns:1fr}
 .section-head{align-items:start;flex-direction:column}h1{font-size:clamp(2.8rem,14vw,4.4rem)}
-.hero-visual{min-height:430px}.status-card{right:.8rem;bottom:.8rem}}
+.hero-side{min-height:430px}.map-overlay{width:min(300px,80%)}.status-card{right:0;bottom:0}}
 @media(max-width:480px){.brand{font-size:1.15rem}.brand small{display:none}.brand-mark{width:38px;height:38px}
 .network li{flex-direction:column;gap:.1rem}.network span{text-align:left}h1,h2{overflow-wrap:anywhere}
 .wrap{width:calc(100% - 1.6rem)}.net-pill{font-size:.62rem}}

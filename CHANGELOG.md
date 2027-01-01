@@ -12,3 +12,9 @@
 - Concept mock statistics and phone and domain excluded.
 
 - Custom domain readiness: central `config/site.json` base_url drives canonical and Open Graph and sitemap and robots and structured data. Share button uses the runtime page address. Switch path verified in tests with an example domain.
+
+## 2027-01-01 exact design correction
+
+- Photographic Highway Command hero in dark and light variants with map overlay and route status card.
+- Homepage reduced to the approved concept modules: header and hero and eight service cards and honest planning strip and footer.
+- Cards and strip tightened to concept proportions.

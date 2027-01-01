@@ -45,8 +45,10 @@ for slug in SLUGS:
 
 home = (ROOT / "index.html").read_text()
 for needle in ["Move goods.", "Keep <em>promises.</em>", "Book a shipment", "Track delivery",
-               "Built for every kind of load.", "Honest planning status.", "hero-visual", "status-card"]:
+               "Built for every kind of load.", "Honest planning status.", "map-overlay", "status-card", "net-pill"]:
     check(f"home concept module {needle}", needle in home)
+check("hero images exist", (ROOT / "assets/hero-dark.webp").stat().st_size > 20000 and (ROOT / "assets/hero-light.webp").stat().st_size > 20000)
+check("hero css photographic", 'url("hero-dark.webp")' in (ROOT / "assets/site.css").read_text() and 'url("hero-light.webp")' in (ROOT / "assets/site.css").read_text())
 check("eight service cards", home.count('class="card"') >= 8, str(home.count('class="card"')))
 check("unique titles", len(titles) == len(set(titles)) == len(SLUGS), str(titles))
 check("404 project paths", "/swifthaul/services/" in (ROOT / "404.html").read_text())
@@ -88,7 +90,7 @@ for fg, bg, name in [("#14171c", "#faf6ee", "light text"), ("#4d5561", "#faf6ee"
 
 total = sum(p.stat().st_size for p in ROOT.rglob("*") if p.is_file()
             and not {"tools", "tests", "docs"} & set(p.parts))
-check("performance budget under 300KB", total < 300_000, f"{total} bytes")
+check("performance budget under 600KB", total < 600_000, f"{total} bytes")
 js = (ROOT / "assets/site.js").read_text()
 check("theme persists", "localStorage" in js)
 check("tools send nothing", "fetch(" not in js and "XMLHttpRequest" not in js)
