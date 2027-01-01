@@ -20,3 +20,8 @@
 - Cards and strip tightened to concept proportions.
 - Premium brand imagery: fleet depot and warehouse interior and cold chain truck and city delivery van banners in Highway Command palette on inner pages.
 - Visual audit fixes: planning pill clear of Sylhet label, map reshaped with delta coast, Rajshahi node on its route line, status card clear of map, dark theme default, hero image preload.
+
+## 2027-01-02 phone overflow correction
+
+- Horizontal overflow guards on every page: overflow-x clip and grid min-width and footer wrap and button wrap.
+- GitHub username renamed to hriduan-workspace. Central base_url updated in config/site.json only. Every canonical and sitemap and robots address regenerated from that single value.

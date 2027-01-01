@@ -5,7 +5,7 @@ import os, re, shutil, subprocess, sys, tempfile
 from html.parser import HTMLParser
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = "https://rdxsiam717-bot.github.io/swifthaul"
+BASE = "https://hriduan-workspace.github.io/swifthaul"
 SLUGS = ["", "services", "fleet", "tracking", "warehousing", "routes", "pricing", "support", "about", "contact"]
 FAIL = []
 
@@ -47,13 +47,17 @@ home = (ROOT / "index.html").read_text()
 for needle in ["Move goods.", "Keep <em>promises.</em>", "Book a shipment", "Track delivery",
                "Built for every kind of load.", "Honest planning status.", "map-overlay", "status-card", "net-pill"]:
     check(f"home concept module {needle}", needle in home)
+css_text = (ROOT / "assets/site.css").read_text()
+check("overflow-x clip guard", "overflow-x:clip" in css_text)
+check("grid children min-width guard", ".grid>*,.footer-grid>*" in css_text)
+check("footer wrap guard", ".network li,.network span" in css_text)
 check("hero images exist", (ROOT / "assets/hero-dark.webp").stat().st_size > 20000 and (ROOT / "assets/hero-light.webp").stat().st_size > 20000)
 check("hero css photographic", 'url("hero-dark.webp")' in (ROOT / "assets/site.css").read_text() and 'url("hero-light.webp")' in (ROOT / "assets/site.css").read_text())
 check("eight service cards", home.count('class="card"') >= 8, str(home.count('class="card"')))
 check("unique titles", len(titles) == len(set(titles)) == len(SLUGS), str(titles))
 check("404 project paths", "/swifthaul/services/" in (ROOT / "404.html").read_text())
 sitemap = (ROOT / "sitemap.xml").read_text()
-check("sitemap absolute clean", sitemap.count("<loc>https://rdxsiam717-bot.github.io/swifthaul/") == len(SLUGS) and ".html" not in sitemap)
+check("sitemap absolute clean", sitemap.count("<loc>https://hriduan-workspace.github.io/swifthaul/") == len(SLUGS) and ".html" not in sitemap)
 check("robots", f"Sitemap: {BASE}/sitemap.xml" in (ROOT / "robots.txt").read_text())
 check("nojekyll", (ROOT / ".nojekyll").exists())
 
@@ -97,7 +101,7 @@ check("tools send nothing", "fetch(" not in js and "XMLHttpRequest" not in js)
 
 # Central base URL switch path: one config value drives every public URL.
 config = (ROOT / "config/site.json").read_text()
-check("central config holds base_url", '"base_url": "https://rdxsiam717-bot.github.io/swifthaul"' in config)
+check("central config holds base_url", '"base_url": "https://hriduan-workspace.github.io/swifthaul"' in config)
 with tempfile.TemporaryDirectory() as tmp:
     work = Path(tmp) / "site"
     shutil.copytree(ROOT, work, ignore=shutil.ignore_patterns("__pycache__"))
@@ -111,7 +115,7 @@ with tempfile.TemporaryDirectory() as tmp:
     check("switch robots", "Sitemap: https://example.com/sitemap.xml" in (work / "robots.txt").read_text())
     check("switch 404 paths", 'href="/services/"' in (work / "404.html").read_text())
     generated = home2 + (work / "sitemap.xml").read_text() + (work / "robots.txt").read_text()
-    check("switch leaves no old base", "rdxsiam717-bot.github.io" not in generated)
+    check("switch leaves no old base", "hriduan-workspace.github.io" not in generated)
     check("share uses runtime url", "window.location.href" in (work / "assets/site.js").read_text())
 
 print(f"\n{len(FAIL)} failures")

@@ -2,7 +2,7 @@
 
 Highway Command rebuild for SwiftHaul. Black graphite with amber and cyan in dark mode. Warm ivory with graphite and amber in light mode. Monumental typography throughout.
 
-Live address after Pages verification: https://rdxsiam717-bot.github.io/swifthaul/
+Live address after Pages verification: https://hriduan-workspace.github.io/swifthaul/
 
 Custom domain is skipped for now by Hriduan order on 1 January 2027. The site is custom domain ready: one central configuration drives every public URL.
 

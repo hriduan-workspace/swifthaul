@@ -427,6 +427,21 @@ h3{margin:.7rem 0 .35rem;font-size:1.06rem}.lede{font-size:clamp(1.02rem,1.6vw,1
 .network li{flex-direction:column;gap:.1rem}.network span{text-align:left}h1,h2{overflow-wrap:anywhere}
 .wrap{width:calc(100% - 1.6rem)}.net-pill{font-size:.62rem}}
 @media(min-width:1920px){:root{--max:1680px}body{font-size:19px}}
+
+/* Horizontal overflow guards: no section may widen the page at any width. */
+html,body{overflow-x:clip;max-width:100%}
+img,svg,video{max-width:100%}
+.grid>*,.footer-grid>*,.strip-grid>*,.hero-grid>*,.split>*,.cards>*,.flows>*{min-width:0}
+.header-in,.brand,.brand-text{min-width:0}
+.network li,.network span,.footer-base,.truth-row{min-width:0;overflow-wrap:anywhere}
+.strip dl>div{min-width:0;overflow-wrap:anywhere}
+.actions{flex-wrap:wrap}.btn{max-width:100%;text-align:center}
+input,select,textarea{max-width:100%;min-width:0}
+.status-pill{white-space:normal}
+@media(max-width:760px){.map-overlay{width:min(260px,72%)}.status-card{width:min(300px,100%)}
+.strip dl>div{padding-left:.9rem}.footer-grid{gap:1.6rem}h1{font-size:clamp(2.5rem,12vw,3.6rem)}}
+@media(max-width:480px){.strip dl{grid-template-columns:1fr 1fr}.actions .btn{flex:1 1 100%}
+.footer-base{flex-direction:column;align-items:flex-start;gap:.8rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 """
 

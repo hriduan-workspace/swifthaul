@@ -54,7 +54,7 @@ SECTIONS = [
         "SwiftHaul does not link directly to the independent Foundation. Foundation connection routes through Omor Consortium under the current structure.",
     ]),
     ("7. GitHub Pages with custom domain skipped", [
-        "Repository target from the brief is swifthaul under rdxsiam717-bot. Memory recorded on 31 December 2026 says the repository was created Public with README after the rate limit reset. Live repository state must still be verified before any push step.",
+        "Repository target from the brief is swifthaul under hriduan-workspace. Memory recorded on 31 December 2026 says the repository was created Public with README after the rate limit reset. Live repository state must still be verified before any push step.",
         "Hriduan ordered custom domain skipped for now and authorised push and GitHub Pages verification for this rebuild update only.",
         "One central configuration in config/site.json holds base_url. Canonical tags and Open Graph URLs and sitemap and robots and structured data generate from that single value. Internal links stay clean and relative. The share button uses the live page address at runtime. Later change is exactly one place: set base_url to the custom domain address, then rebuild and test and redeploy.",
         "Push to main carries the static site. Pages serves the main branch root. Relative links keep every route working under the project subpath.",
