@@ -89,6 +89,7 @@ h3{margin:.7rem 0 .35rem;font-size:1.06rem}.lede{font-size:clamp(1.02rem,1.6vw,1
 .site-footer a{color:var(--text);text-decoration:none}.site-footer p{color:var(--muted)}
 .network li{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--border);padding-bottom:.45rem}
 .network span{color:var(--muted);text-align:right}
+.share-btn{min-height:40px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);border-radius:999px;padding:.4rem .9rem;cursor:pointer;font-weight:700}
 .footer-base{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:1px solid var(--border);margin-top:2rem;padding-top:1rem}
 @media(max-width:1180px){.site-nav{gap:.95rem}.cards,.flows{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:1024px){.hero-grid,.split,.strip-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}.hero-visual{min-height:460px}}

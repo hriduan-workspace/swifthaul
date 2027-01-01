@@ -19,6 +19,15 @@
       ? 'Tracking is not live yet, so reference ' + ref + ' cannot be checked here. No status has been invented.'
       : 'Enter a reference first. Tracking is not live yet, so no status can be checked here.';
   });
+  const share = document.querySelector('[data-share]');
+  if (share) share.addEventListener('click', async () => {
+    const url = window.location.href;
+    const status = document.querySelector('[data-share-status]');
+    try {
+      if (navigator.share) { await navigator.share({ title: document.title, url }); }
+      else { await navigator.clipboard.writeText(url); if (status) status.textContent = 'Link copied.'; }
+    } catch (e) { if (status) status.textContent = url; }
+  });
   const build = document.querySelector('#quote-build');
   if (build) build.addEventListener('click', () => {
     const get = id => document.querySelector(id).value.trim() || 'Not stated';

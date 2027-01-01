@@ -56,7 +56,7 @@ SECTIONS = [
     ("7. GitHub Pages with custom domain skipped", [
         "Repository target from the brief is swifthaul under rdxsiam717-bot. Memory recorded on 31 December 2026 says the repository was created Public with README after the rate limit reset. Live repository state must still be verified before any push step.",
         "Hriduan ordered custom domain skipped for now and authorised push and GitHub Pages verification for this rebuild update only.",
-        "Canonical host and sitemap and social URLs use the GitHub Pages project address. A custom domain can replace that host later with a rebuild and retest cycle.",
+        "One central configuration in config/site.json holds base_url. Canonical tags and Open Graph URLs and sitemap and robots and structured data generate from that single value. Internal links stay clean and relative. The share button uses the live page address at runtime. Later change is exactly one place: set base_url to the custom domain address, then rebuild and test and redeploy.",
         "Push to main carries the static site. Pages serves the main branch root. Relative links keep every route working under the project subpath.",
         "Live verification covers title and canonical and sitemap and robots and key routes and theme parity and mobile layout and interlinks. Rollback is a revert commit plus redeploy plus live verification.",
     ]),

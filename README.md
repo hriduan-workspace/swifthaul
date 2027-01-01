@@ -4,7 +4,17 @@ Highway Command rebuild for SwiftHaul. Black graphite with amber and cyan in dar
 
 Live address after Pages verification: https://rdxsiam717-bot.github.io/swifthaul/
 
-Custom domain is skipped for now by Hriduan order on 1 January 2027. Push and GitHub Pages verification for this rebuild update were authorised by Hriduan on 1 January 2027.
+Custom domain is skipped for now by Hriduan order on 1 January 2027. The site is custom domain ready: one central configuration drives every public URL.
+
+## Connect a custom domain later
+
+Change exactly one value, then rebuild and redeploy:
+
+1. In `config/site.json`, set `base_url` to the custom domain address with no trailing slash. Example shape: `https://your-domain.example`
+2. Run `python3 tools/build.py` and `python3 tests/test_site.py`.
+3. Push the rebuilt files and point hosting or Pages at the custom domain.
+
+Canonical tags and Open Graph URLs and sitemap and robots and structured data regenerate from that single value. Internal links stay clean and relative, so they need no edit. The share button uses the live page address at runtime, so shared links follow the connected domain immediately. Push and GitHub Pages verification for this rebuild update were authorised by Hriduan on 1 January 2027.
 
 ## Design match
 

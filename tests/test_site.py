@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Checks for the SwiftHaul Highway Command rebuild. Standard library only."""
 from pathlib import Path
-import re, sys
+import os, re, shutil, subprocess, sys, tempfile
 from html.parser import HTMLParser
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -92,5 +92,25 @@ check("performance budget under 300KB", total < 300_000, f"{total} bytes")
 js = (ROOT / "assets/site.js").read_text()
 check("theme persists", "localStorage" in js)
 check("tools send nothing", "fetch(" not in js and "XMLHttpRequest" not in js)
+
+# Central base URL switch path: one config value drives every public URL.
+config = (ROOT / "config/site.json").read_text()
+check("central config holds base_url", '"base_url": "https://rdxsiam717-bot.github.io/swifthaul"' in config)
+with tempfile.TemporaryDirectory() as tmp:
+    work = Path(tmp) / "site"
+    shutil.copytree(ROOT, work, ignore=shutil.ignore_patterns("__pycache__"))
+    env = dict(os.environ, SWIFTHAUL_BASE_URL="https://example.com")
+    subprocess.run([sys.executable, "tools/build.py"], cwd=work, env=env, check=True, capture_output=True)
+    home2 = (work / "index.html").read_text()
+    check("switch canonical", '<link rel="canonical" href="https://example.com/">' in home2)
+    check("switch og url", '<meta property="og:url" content="https://example.com/">' in home2)
+    check("switch schema url", '"url": "https://example.com/"' in home2)
+    check("switch sitemap", "<loc>https://example.com/services/</loc>" in (work / "sitemap.xml").read_text())
+    check("switch robots", "Sitemap: https://example.com/sitemap.xml" in (work / "robots.txt").read_text())
+    check("switch 404 paths", 'href="/services/"' in (work / "404.html").read_text())
+    generated = home2 + (work / "sitemap.xml").read_text() + (work / "robots.txt").read_text()
+    check("switch leaves no old base", "rdxsiam717-bot.github.io" not in generated)
+    check("share uses runtime url", "window.location.href" in (work / "assets/site.js").read_text())
+
 print(f"\n{len(FAIL)} failures")
 sys.exit(1 if FAIL else 0)

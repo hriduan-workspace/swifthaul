@@ -1,10 +1,17 @@
 #!/usr/bin/env python3
 """SwiftHaul Highway Command rebuild. Static, subpath-safe for GitHub Pages."""
 from pathlib import Path
-import html, json
+import html, json, os
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = "https://rdxsiam717-bot.github.io/swifthaul"
+# One central base URL configuration. To connect a custom domain later,
+# change only "base_url" in config/site.json, then rebuild and redeploy.
+# Canonical tags and Open Graph URLs and sitemap and robots and structured
+# data all regenerate from that single value. Internal links stay relative.
+CONFIG = json.loads((ROOT / "config" / "site.json").read_text())
+BASE = os.environ.get("SWIFTHAUL_BASE_URL", CONFIG["base_url"]).rstrip("/")
+BASE_PATH = urlparse(BASE).path.rstrip("/")
 NAV = [("services", "Services"), ("fleet", "Fleet"), ("tracking", "Tracking"),
        ("warehousing", "Warehousing"), ("routes", "Routes"), ("pricing", "Pricing"),
        ("support", "Support")]
@@ -63,7 +70,7 @@ def footer(prefix):
 <nav aria-label="Footer"><h2>Explore</h2><ul>{nav}<li><a href="{prefix}about/">About</a></li><li><a href="{prefix}contact/">Contact</a></li></ul></nav>
 <div><h2>Network</h2><ul class="network">{net}</ul>
 <p class="note">Live sister site links arrive after approval and verification.</p></div>
-</div><div class="wrap footer-base"><p>SwiftHaul. Planning stage website.</p><p>Coverage: Not stated. Prices: Not stated. Contact details: Not stated.</p></div></footer>'''
+</div><div class="wrap footer-base"><p>SwiftHaul. Planning stage website. <button class="share-btn" type="button" data-share>Share this page</button> <span data-share-status role="status" aria-live="polite"></span></p><p>Coverage: Not stated. Prices: Not stated. Contact details: Not stated.</p></div></footer>'''
 
 def hero_visual():
     return '''<div class="hero-visual" role="img" aria-label="Illustrative Highway Command scene with a sweeping highway and delivery trucks and a planning route diagram. It is not a live map.">
@@ -378,6 +385,7 @@ h3{margin:.7rem 0 .35rem;font-size:1.06rem}.lede{font-size:clamp(1.02rem,1.6vw,1
 .site-footer a{color:var(--text);text-decoration:none}.site-footer p{color:var(--muted)}
 .network li{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--border);padding-bottom:.45rem}
 .network span{color:var(--muted);text-align:right}
+.share-btn{min-height:40px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);border-radius:999px;padding:.4rem .9rem;cursor:pointer;font-weight:700}
 .footer-base{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:1px solid var(--border);margin-top:2rem;padding-top:1rem}
 @media(max-width:1180px){.site-nav{gap:.95rem}.cards,.flows{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:1024px){.hero-grid,.split,.strip-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}.hero-visual{min-height:460px}}
@@ -416,6 +424,15 @@ JS = """(() => {
       ? 'Tracking is not live yet, so reference ' + ref + ' cannot be checked here. No status has been invented.'
       : 'Enter a reference first. Tracking is not live yet, so no status can be checked here.';
   });
+  const share = document.querySelector('[data-share]');
+  if (share) share.addEventListener('click', async () => {
+    const url = window.location.href;
+    const status = document.querySelector('[data-share-status]');
+    try {
+      if (navigator.share) { await navigator.share({ title: document.title, url }); }
+      else { await navigator.clipboard.writeText(url); if (status) status.textContent = 'Link copied.'; }
+    } catch (e) { if (status) status.textContent = url; }
+  });
   const build = document.querySelector('#quote-build');
   if (build) build.addEventListener('click', () => {
     const get = id => document.querySelector(id).value.trim() || 'Not stated';
@@ -445,13 +462,13 @@ def main():
     not_found = not_found.replace("<title>About | SwiftHaul</title>", "<title>Page not found | SwiftHaul</title>")
     body_start = not_found.index('<main id="main">')
     body_end = not_found.index("</main>")
-    nf_body = '''<main id="main"><section class="page-hero"><div class="wrap"><p class="eyebrow">404</p>
+    nf_body = f'''<main id="main"><section class="page-hero"><div class="wrap"><p class="eyebrow">404</p>
 <h1>Route not found.</h1><p class="lede">This route is not part of the SwiftHaul planning website.</p>
-<div class="actions"><a class="btn btn-amber" href="/swifthaul/">Go home</a>
-<a class="btn btn-ghost" href="/swifthaul/services/">View services</a></div></div></section>
+<div class="actions"><a class="btn btn-amber" href="{BASE_PATH}/">Go home</a>
+<a class="btn btn-ghost" href="{BASE_PATH}/services/">View services</a></div></div></section>
 '''
     not_found = not_found[:body_start] + nf_body + not_found[body_end:]
-    not_found = not_found.replace('href="../', 'href="/swifthaul/').replace('src="../', 'src="/swifthaul/')
+    not_found = not_found.replace('href="../', f'href="{BASE_PATH}/').replace('src="../', f'src="{BASE_PATH}/')
     import re
     not_found = re.sub(r'<link rel="canonical"[^>]*>\n', '', not_found)
     (ROOT / "404.html").write_text(not_found)

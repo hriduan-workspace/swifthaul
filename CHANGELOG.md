@@ -10,3 +10,5 @@
 - Push and GitHub Pages verification authorised by Hriduan for this rebuild update only.
 - Honest planning copy throughout. Coverage and prices and fleet and contact details are Not stated.
 - Concept mock statistics and phone and domain excluded.
+
+- Custom domain readiness: central `config/site.json` base_url drives canonical and Open Graph and sitemap and robots and structured data. Share button uses the runtime page address. Switch path verified in tests with an example domain.
