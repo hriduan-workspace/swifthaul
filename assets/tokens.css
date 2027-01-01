@@ -1,0 +1,8 @@
+/* Highway Command: black graphite amber cyan dark. Warm ivory graphite amber light. */
+:root{--bg:#faf6ee;--surface:#fffdf7;--surface-2:#f4ecdc;--text:#14171c;--muted:#4d5561;
+--accent:#b45309;--amber:#f5a623;--cyan:#0f766e;--border:#e2d7c0;--focus:#005fcc;--on-amber:#14171c;
+--hero-a:#f7ecd4;--hero-b:#faf6ee;--max:1320px;--radius:16px;
+--font:Inter,ui-sans-system,system-ui,-apple-system,"Segoe UI",sans-serif}
+[data-theme="dark"]{--bg:#06080b;--surface:#0d1219;--surface-2:#111927;--text:#f8f4ea;--muted:#c3cad4;
+--accent:#ffb020;--amber:#ffb020;--cyan:#2dd4ee;--border:#223041;--focus:#7dd3fc;--on-amber:#14171c;
+--hero-a:#0a1220;--hero-b:#06080b}
