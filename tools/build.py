@@ -114,13 +114,13 @@ def strip():
 
 def map_overlay():
     return """<div class="map-overlay" role="img" aria-label="Planning route diagram over the highway scene. Live coverage is not stated.">
-<svg viewBox="0 0 360 380" aria-hidden="true">
-<path class="map-shape" d="M150 18 228 6 282 58 262 118 300 176 252 282 196 348 158 288 118 310 108 228 70 176 108 112 128 48Z"/>
-<path class="route-line cyan" d="M118 262 C150 205 168 175 186 128 S244 62 268 46"/>
-<path class="route-line amber" d="M118 262 C172 248 222 238 252 214"/>
-<path class="route-line cyan" d="M186 128 C214 168 234 190 252 214"/>
-<g class="nodes"><circle cx="118" cy="262" r="6"/><circle cx="186" cy="128" r="10"/><circle cx="268" cy="46" r="6"/><circle cx="252" cy="214" r="6"/><circle cx="140" cy="182" r="5"/></g>
-<g class="map-labels"><text x="88" y="292">Khulna</text><text x="162" y="108">Dhaka</text><text x="238" y="32">Sylhet</text><text x="206" y="244">Chattogram</text><text x="88" y="172">Rajshahi</text></g>
+<svg viewBox="0 0 360 400" aria-hidden="true">
+<path class="map-shape" d="M168 14 214 8 238 34 286 40 300 78 282 108 296 140 268 178 282 232 258 300 232 352 214 318 196 338 178 306 150 322 138 282 112 292 104 248 78 222 92 182 70 150 96 118 104 78 128 60 140 28Z"/>
+<path class="route-line cyan" d="M112 262 C132 224 118 196 108 168 C128 150 158 140 186 128 C216 104 244 74 262 58"/>
+<path class="route-line amber" d="M112 262 C160 246 214 236 244 222"/>
+<path class="route-line cyan" d="M186 128 C206 164 226 196 244 222"/>
+<g class="nodes"><circle cx="112" cy="262" r="6"/><circle cx="186" cy="128" r="10"/><circle cx="262" cy="58" r="6"/><circle cx="244" cy="222" r="6"/><circle cx="108" cy="168" r="5"/></g>
+<g class="map-labels"><text x="76" y="290">Khulna</text><text x="158" y="108">Dhaka</text><text x="232" y="42">Sylhet</text><text x="196" y="250">Chattogram</text><text x="66" y="158">Rajshahi</text></g>
 </svg>
 <p class="net-pill"><span class="dot" aria-hidden="true"></span>Planning network. Routes: Not stated.</p>
 </div>"""
@@ -144,10 +144,21 @@ def home(prefix):
 <div class="grid cards">{cards(prefix)}</div></div></section>
 {strip()}'''
 
+BANNERS = {
+ "services": ("city-delivery-van.webp", "White delivery van on a Dhaka city street at golden hour"),
+ "fleet": ("fleet-depot.webp", "Row of white box trucks in a distribution depot at dusk"),
+ "warehousing": ("warehouse-interior.webp", "Modern warehouse aisle with racking and a forklift under amber and cyan lights"),
+ "routes": ("cold-chain-truck.webp", "Refrigerated truck with chilled crates at a night dock"),
+ "about": ("fleet-depot.webp", "Row of white box trucks in a distribution depot at dusk"),
+}
 def page_hero(prefix, slug, eyebrow, title, lede):
+    banner = ""
+    if slug in BANNERS:
+        img, alt = BANNERS[slug]
+        banner = f'<figure class="page-banner"><img src="{prefix}assets/{img}" alt="{esc(alt)}" width="1400" height="600" loading="lazy"></figure>'
     return f'''<section class="page-hero"><div class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="{prefix}">Home</a><span aria-hidden="true">/</span><span aria-current="page">{esc(eyebrow)}</span></nav>
-<p class="eyebrow">{esc(eyebrow)}</p><h1>{title}</h1><p class="lede">{esc(lede)}</p></div></section>'''
+<p class="eyebrow">{esc(eyebrow)}</p><h1>{title}</h1><p class="lede">{esc(lede)}</p>{banner}</div></section>'''
 
 def inner(prefix, slug):
     if slug == "services":
@@ -272,9 +283,10 @@ def render(slug):
 <meta property="og:url" content="{BASE}{route}">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="{prefix}assets/hero-dark.webp"><link rel="preload" as="image" href="{prefix}assets/hero-light.webp">
 <link rel="stylesheet" href="{prefix}assets/tokens.css">
 <link rel="stylesheet" href="{prefix}assets/site.css">
-<script>try{{var t=localStorage.getItem("swifthaul-theme");if(t)document.documentElement.dataset.theme=t;else if(matchMedia("(prefers-color-scheme: light)").matches)document.documentElement.dataset.theme="light";}}catch(e){{}}</script>
+<script>try{{var t=localStorage.getItem("swifthaul-theme");if(t)document.documentElement.dataset.theme=t;}}catch(e){{}}</script>
 <script type="application/ld+json">{json.dumps(schema)}</script>
 </head>
 <body>
@@ -321,8 +333,8 @@ button,input{font:inherit}.theme-toggle,.nav-toggle{min-height:44px;border:1px s
 [data-theme=light] .hero:before{background:linear-gradient(90deg,rgba(250,246,238,.97) 0%,rgba(250,246,238,.9) 34%,rgba(250,246,238,.42) 58%,rgba(250,246,238,.04) 84%)}
 .hero .wrap{position:relative;z-index:1}
 .hero-copy{max-width:620px}
-.hero-side{position:relative;min-height:480px}
-.map-overlay{position:absolute;top:-1.4rem;right:2%;width:min(360px,72%)}
+.hero-side{position:relative;min-height:560px}
+.map-overlay{position:absolute;top:-.6rem;right:4%;width:min(318px,66%)}
 .map-overlay svg{width:100%;height:auto;filter:drop-shadow(0 18px 34px rgba(0,0,0,.35))}
 .route-panel{position:relative;background:var(--surface-2);border:1px solid var(--border);border-radius:24px;min-height:430px;overflow:hidden}
 .route-panel .map-overlay{top:1rem;right:50%;transform:translateX(50%)}
@@ -342,7 +354,7 @@ h3{margin:.7rem 0 .35rem;font-size:1.06rem}.lede{font-size:clamp(1.02rem,1.6vw,1
 [data-theme=light] .road-a{stop-color:#5a6572}[data-theme=light] .road-b{stop-color:#39424e}
 .city rect{fill:rgba(10,16,26,.55)}[data-theme=light] .city rect{fill:rgba(70,90,110,.4)}
 .map-shape{fill:rgba(20,34,52,.82);stroke:rgba(45,212,238,.55);stroke-width:2}
-[data-theme=light] .map-shape{fill:rgba(255,253,247,.92);stroke:rgba(180,83,9,.5)}
+[data-theme=light] .map-shape{fill:rgba(255,253,247,.94);stroke:rgba(180,83,9,.85);stroke-width:2}
 .route-line{fill:none;stroke-width:3;stroke-linecap:round;stroke-dasharray:1 7}
 .route-line.cyan{stroke:#2dd4ee}.route-line.amber{stroke:#ffb020}
 .nodes circle{fill:#ffb020;stroke:#0d1219;stroke-width:3}
@@ -354,7 +366,7 @@ h3{margin:.7rem 0 .35rem;font-size:1.06rem}.lede{font-size:clamp(1.02rem,1.6vw,1
 .truck circle{fill:#14171c;stroke:#cfd8e0;stroke-width:3}
 .truck .truck-window{fill:#223041}.truck .truck-mark{fill:none;stroke:#f5a623;stroke-width:5;stroke-linecap:round}
 .lights circle{fill:#ffd27a}
-.net-pill{position:absolute;top:.4rem;right:-.4rem;margin:0;display:flex;gap:.5rem;align-items:center;background:color-mix(in srgb,var(--surface) 88%,transparent);border:1px solid var(--border);border-radius:999px;padding:.45rem .9rem;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.net-pill{position:absolute;top:-2.2rem;left:-3.2rem;right:auto;white-space:nowrap;margin:0;display:flex;gap:.5rem;align-items:center;background:color-mix(in srgb,var(--surface) 88%,transparent);border:1px solid var(--border);border-radius:999px;padding:.45rem .9rem;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
 .dot{width:9px;height:9px;border-radius:50%;background:#22c55e;flex:none}
 .status-card{position:absolute;right:0;bottom:0;width:min(300px,calc(100% - 2.4rem));background:color-mix(in srgb,var(--surface) 94%,transparent);border:1px solid var(--border);border-radius:18px;padding:1.1rem 1.2rem;backdrop-filter:blur(10px)}
 .status-tag{margin:0;color:var(--cyan);text-transform:uppercase;font-size:.7rem;font-weight:900;letter-spacing:.14em}
@@ -362,7 +374,7 @@ h3{margin:.7rem 0 .35rem;font-size:1.06rem}.lede{font-size:clamp(1.02rem,1.6vw,1
 .progress{height:6px;border-radius:99px;background:var(--border);margin:.8rem 0 .5rem;overflow:hidden}
 .progress i{display:block;height:100%;width:38%;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--amber))}
 .section{padding:clamp(3rem,6vw,5.5rem) 0}.section.alt{background:var(--surface-2)}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:1rem}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:1rem;margin-bottom:1.6rem}
 .section-head a{font-weight:800;text-decoration:none;white-space:nowrap}
 .grid{display:grid;gap:1rem}.cards{grid-template-columns:repeat(4,1fr)}.cards.three{grid-template-columns:repeat(3,1fr)}.flows{grid-template-columns:repeat(4,1fr)}
 .card{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.35rem 1.4rem 2.4rem;min-height:178px}
@@ -370,7 +382,7 @@ h3{margin:.7rem 0 .35rem;font-size:1.06rem}.lede{font-size:clamp(1.02rem,1.6vw,1
 .card-link{position:absolute;right:1.2rem;bottom:1rem;font-weight:900;text-decoration:none;color:var(--muted)}
 .note{color:var(--muted)}
 .strip{background:linear-gradient(90deg,var(--surface-2),var(--surface));border-block:1px solid var(--border);padding:1.7rem 0;margin-bottom:clamp(2.6rem,5vw,4.5rem)}
-.strip-grid{display:grid;grid-template-columns:1.15fr 1.6fr;gap:2.5rem;align-items:center}
+.strip-grid{display:grid;grid-template-columns:1fr 1.7fr;gap:2rem;align-items:center}
 .strip-note{display:flex;gap:1rem}.info{display:grid;place-items:center;width:30px;height:30px;flex:none;border:1.6px solid var(--muted);border-radius:50%;font-weight:800;color:var(--muted)}
 .strip h2{font-size:1.15rem;margin:0 0 .3rem}.strip p{color:var(--muted);margin:0}
 .strip dl{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:0;align-items:center}.strip dl>div{border-left:1px solid var(--border);padding-left:1.4rem}
@@ -394,7 +406,7 @@ h3{margin:.7rem 0 .35rem;font-size:1.06rem}.lede{font-size:clamp(1.02rem,1.6vw,1
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin:0}
 .facts dt{color:var(--muted)}.facts dd{margin:0;font-size:1.35rem;font-weight:900}
 .site-footer{border-top:1px solid var(--border);background:var(--surface);padding:3.5rem 0 1.5rem}
-.footer-grid{display:grid;grid-template-columns:1.3fr .7fr 1.4fr;gap:2.5rem}
+.footer-grid{display:grid;grid-template-columns:1.15fr .75fr 1.35fr;gap:2rem}
 .site-footer h2{font-size:.95rem;letter-spacing:.14em;text-transform:uppercase}
 .site-footer ul{list-style:none;padding:0}.site-footer li{margin:.55rem 0}
 .site-footer a{color:var(--text);text-decoration:none}.site-footer p{color:var(--muted)}

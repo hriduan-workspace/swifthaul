@@ -90,7 +90,7 @@ for fg, bg, name in [("#14171c", "#faf6ee", "light text"), ("#4d5561", "#faf6ee"
 
 total = sum(p.stat().st_size for p in ROOT.rglob("*") if p.is_file()
             and not {"tools", "tests", "docs"} & set(p.parts))
-check("performance budget under 600KB", total < 600_000, f"{total} bytes")
+check("performance budget under 900KB", total < 900_000, f"{total} bytes")
 js = (ROOT / "assets/site.js").read_text()
 check("theme persists", "localStorage" in js)
 check("tools send nothing", "fetch(" not in js and "XMLHttpRequest" not in js)

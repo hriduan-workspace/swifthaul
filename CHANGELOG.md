@@ -18,3 +18,5 @@
 - Photographic Highway Command hero in dark and light variants with map overlay and route status card.
 - Homepage reduced to the approved concept modules: header and hero and eight service cards and honest planning strip and footer.
 - Cards and strip tightened to concept proportions.
+- Premium brand imagery: fleet depot and warehouse interior and cold chain truck and city delivery van banners in Highway Command palette on inner pages.
+- Visual audit fixes: planning pill clear of Sylhet label, map reshaped with delta coast, Rajshahi node on its route line, status card clear of map, dark theme default, hero image preload.
