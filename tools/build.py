@@ -91,7 +91,7 @@ def hero_visual():
 <g class="truck truck-b"><rect x="105" y="330" width="72" height="36" rx="5"/><path d="M177 340h20l14 15v11h-34z"/><circle cx="126" cy="370" r="8"/><circle cx="164" cy="370" r="8"/><circle cx="196" cy="370" r="8"/></g>
 <g class="lights"><circle cx="150" cy="430" r="4"/><circle cx="430" cy="330" r="4"/><circle cx="540" cy="275" r="4"/></g>
 </svg>
-<p class="net-pill"><span class="dot" aria-hidden="true"></span>Planning network. Routes: Not stated.</p>
+<p class="net-pill"><span class="dot" aria-hidden="true"></span>Planning network</p>
 <div class="status-card"><p class="status-tag">Route status</p><strong>Not stated</strong>
 <span>No live shipment record is shown on this planning website.</span>
 <div class="progress" aria-hidden="true"><i></i></div><span class="status-foot">Confirmed routes will replace this card.</span></div>
@@ -117,12 +117,12 @@ def map_overlay():
 <svg viewBox="0 0 360 400" aria-hidden="true">
 <path class="map-shape" d="M168 14 214 8 238 34 286 40 300 78 282 108 296 140 268 178 282 232 258 300 232 352 214 318 196 338 178 306 150 322 138 282 112 292 104 248 78 222 92 182 70 150 96 118 104 78 128 60 140 28Z"/>
 <path class="route-line cyan" d="M112 262 C132 224 118 196 108 168 C128 150 158 140 186 128 C216 104 244 74 262 58"/>
-<path class="route-line amber" d="M112 262 C160 246 214 236 244 222"/>
+<path class="route-line amber" d="M112 262 C160 246 214 236 244 222"/><path class="route-line cyan" d="M186 128 L108 168 L112 262"/>
 <path class="route-line cyan" d="M186 128 C206 164 226 196 244 222"/>
 <g class="nodes"><circle cx="112" cy="262" r="6"/><circle cx="186" cy="128" r="10"/><circle cx="262" cy="58" r="6"/><circle cx="244" cy="222" r="6"/><circle cx="108" cy="168" r="5"/></g>
 <g class="map-labels"><text x="76" y="290">Khulna</text><text x="158" y="108">Dhaka</text><text x="232" y="42">Sylhet</text><text x="196" y="250">Chattogram</text><text x="66" y="158">Rajshahi</text></g>
 </svg>
-<p class="net-pill"><span class="dot" aria-hidden="true"></span>Planning network. Routes: Not stated.</p>
+<p class="net-pill"><span class="dot" aria-hidden="true"></span>Planning network</p>
 </div>"""
 
 def home(prefix):
@@ -334,7 +334,7 @@ button,input{font:inherit}.theme-toggle,.nav-toggle{min-height:44px;border:1px s
 .hero .wrap{position:relative;z-index:1}
 .hero-copy{max-width:620px}
 .hero-side{position:relative;min-height:560px}
-.map-overlay{position:absolute;top:-.6rem;right:4%;width:min(318px,66%)}
+.map-overlay{position:absolute;top:1.6rem;right:6%;width:min(258px,58%)}
 .map-overlay svg{width:100%;height:auto;filter:drop-shadow(0 18px 34px rgba(0,0,0,.35))}
 .route-panel{position:relative;background:var(--surface-2);border:1px solid var(--border);border-radius:24px;min-height:430px;overflow:hidden}
 .route-panel .map-overlay{top:1rem;right:50%;transform:translateX(50%)}
@@ -366,7 +366,7 @@ h3{margin:.7rem 0 .35rem;font-size:1.06rem}.lede{font-size:clamp(1.02rem,1.6vw,1
 .truck circle{fill:#14171c;stroke:#cfd8e0;stroke-width:3}
 .truck .truck-window{fill:#223041}.truck .truck-mark{fill:none;stroke:#f5a623;stroke-width:5;stroke-linecap:round}
 .lights circle{fill:#ffd27a}
-.net-pill{position:absolute;top:-2.2rem;left:-3.2rem;right:auto;white-space:nowrap;margin:0;display:flex;gap:.5rem;align-items:center;background:color-mix(in srgb,var(--surface) 88%,transparent);border:1px solid var(--border);border-radius:999px;padding:.45rem .9rem;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.net-pill{position:absolute;top:-2.4rem;right:0;left:auto;white-space:nowrap;margin:0;display:flex;gap:.5rem;align-items:center;background:color-mix(in srgb,var(--surface) 88%,transparent);border:1px solid var(--border);border-radius:999px;padding:.45rem .9rem;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
 .dot{width:9px;height:9px;border-radius:50%;background:#22c55e;flex:none}
 .status-card{position:absolute;right:0;bottom:0;width:min(300px,calc(100% - 2.4rem));background:color-mix(in srgb,var(--surface) 94%,transparent);border:1px solid var(--border);border-radius:18px;padding:1.1rem 1.2rem;backdrop-filter:blur(10px)}
 .status-tag{margin:0;color:var(--cyan);text-transform:uppercase;font-size:.7rem;font-weight:900;letter-spacing:.14em}
