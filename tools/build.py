@@ -69,7 +69,7 @@ def footer(prefix):
 <p>Planned transport and distribution for Bangladesh. Live service details stay Not stated until confirmed.</p><div class="footer-status"><span>Planning stage</span><span>Coverage: Not stated</span><span>Prices: Not stated</span></div></div>
 <nav aria-label="Footer"><h2>Explore</h2><ul>{nav}<li><a href="{prefix}about/">About</a></li><li><a href="{prefix}contact/">Contact</a></li></ul></nav>
 <div><h2>Network</h2><ul class="network">{net}</ul>
-<p class="note">Live sister site links arrive after approval and verification.</p></div>
+<p class="note">Only interconnected Omor network sites are linked from SwiftHaul.</p></div>
 </div><div class="wrap footer-base"><p>SwiftHaul. Planning stage website. <button class="share-btn" type="button" data-share>Share this page</button> <span data-share-status role="status" aria-live="polite"></span></p><p>Coverage: Not stated. Prices: Not stated. Contact details: Not stated.</p></div></footer>'''
 
 def hero_visual():
@@ -247,6 +247,33 @@ def inner(prefix, slug):
 </div></section>'''
     raise ValueError(slug)
 
+FLOWS = [
+ ("Fawzia Agro","Farm supply flow","Planned farm to market movement for produce and estate supply.","https://hriduan-workspace.github.io/fawzia-agro/"),
+ ("DailyBasket","Supershop flow","Planned store replenishment and customer delivery support.","https://hriduan-workspace.github.io/dailybasket/"),
+ ("Saffron Dine","Restaurant flow","Planned ingredient supply and prepared food delivery support.","https://hriduan-workspace.github.io/saffron-dine/"),
+ ("Prianta Boutique","Boutique flow","Planned parcel delivery with careful handling for boutique orders.","https://hriduan-workspace.github.io/prianta-boutique/"),
+ ("Omor Consortium","Parent hub","The parent hub connecting every company in the network design.","https://hriduan-workspace.github.io/omor-consortium/"),
+]
+def flows():
+    cards="".join(f'<article class="card"><p class="eyebrow">{esc(role)}</p><h3>{esc(name)}</h3><p>{esc(desc)}</p><a href="{url}">Visit {esc(name)}</a></article>' for name,role,desc,url in FLOWS)
+    return f'<section class="section"><div class="wrap"><p class="eyebrow">Interconnected network</p><h2>Connected flows. Nothing else.</h2><p class="lede">SwiftHaul links only to websites interconnected with its planned delivery work and to Omor Consortium as parent hub.</p><div class="grid cards three">{cards}</div></div></section>'
+EXTRA = {
+ "services": ("How a planned booking will work",["Share pickup and drop points","Share goods type with weight and size","Receive route confirmation before dispatch","Receive final quote confirmation before dispatch","Follow status from real records only"]),
+ "fleet": ("Fleet readiness standard",["Roadworthy vehicles with checked documents","Load securing equipment on every planned trip","Cold chain equipment proven before chilled promises","Driver conduct standard set before launch","Maintenance records kept for every vehicle"]),
+ "tracking": ("Tracking honesty rules",["No status without a real record","No invented location on a map","Delay reasons recorded where a delay happens","Delivery proof stored with the shipment record","Support answers drawn from the same record"]),
+ "warehousing": ("Warehouse operating standard",["Goods received against a checked list","Storage zones matched to goods sensitivity","Picking checked before packing","Packing matched to route distance","Dispatch confirmed before loading"]),
+ "routes": ("Route confirmation standard",["Corridor demand checked before service claims","Hub points confirmed before route publication","Service days published only after confirmation","Weight limits published only after confirmation","Cold chain limits published only after proof"]),
+ "pricing": ("Quote readiness checklist",["Pickup point with a clear landmark","Drop point with a clear landmark","Goods type with sensitivity noted","Weight and size measured honestly","Timing need stated before confirmation"]),
+ "support": ("Support answer standard",["Answers drawn from real shipment records","Unknown facts marked Not stated","Payment safety guidance on every channel","Delay reasons shared where recorded","Escalation path published after launch"]),
+ "about": ("What SwiftHaul will not claim",["No coverage claim without confirmed routes","No price claim without confirmed quotes","No fleet claim without counted vehicles","No speed claim without measured trips","No tracking claim without real records"]),
+ "contact": ("Before official channels open",["Prepare load details on the pricing page","Keep goods measurements ready","Note timing needs clearly","Wait for verified official contact details","Send no payment to unverified numbers"]),
+}
+def extra_section(slug):
+    if slug not in EXTRA: return ""
+    title,items=EXTRA[slug]
+    lis="".join(f"<li>{esc(i)}</li>" for i in items)
+    return f'<section class="section"><div class="wrap split"><div><p class="eyebrow">Guide</p><h2>{esc(title)}</h2></div><ul class="checklist">{lis}</ul></div></section>'
+
 PAGES = {
  "": ("SwiftHaul | Transport and distribution planning for Bangladesh",
       "SwiftHaul is a planned transport and distribution company for Bangladesh. Service plans are shown with coverage and prices marked Not stated until confirmed."),
@@ -265,7 +292,7 @@ def render(slug):
     prefix = "../" if slug else ""
     title, desc = PAGES[slug]
     route = f"/{slug}/" if slug else "/"
-    body = home(prefix) if not slug else inner(prefix, slug)
+    body = (home(prefix) + flows()) if not slug else (inner(prefix, slug) + extra_section(slug) + flows())
     schema = {"@context": "https://schema.org", "@type": "Organization", "name": "SwiftHaul",
               "description": "Planned transport and distribution company for Bangladesh.", "url": BASE + "/"}
     return f'''<!doctype html>

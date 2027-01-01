@@ -39,7 +39,7 @@ for slug in SLUGS:
     check(f"concept nav {route}", all(f">{n}</a>" in text for n in
           ["Services", "Fleet", "Tracking", "Warehousing", "Routes", "Pricing", "Support"]))
     check(f"skip and theme {route}", 'class="skip"' in text and "theme-toggle" in text)
-    check(f"network footer {route}", "Live sister site links arrive after approval" in text)
+    check(f"network footer {route}", "Only interconnected Omor network sites are linked" in text and "omor-consortium/" in text and "Connected flows. Nothing else." in text)
     check(f"one h1 {route}", text.count("<h1") == 1)
     check(f"seo {route}", 'name="description"' in text and "application/ld+json" in text)
 
@@ -119,7 +119,7 @@ with tempfile.TemporaryDirectory() as tmp:
     check("switch robots", "Sitemap: https://example.com/sitemap.xml" in (work / "robots.txt").read_text())
     check("switch 404 paths", 'href="/services/"' in (work / "404.html").read_text())
     generated = home2 + (work / "sitemap.xml").read_text() + (work / "robots.txt").read_text()
-    check("switch leaves no old base", "hriduan-workspace.github.io" not in generated)
+    check("switch leaves no old base", "hriduan-workspace.github.io/swifthaul" not in generated)
     check("share uses runtime url", "window.location.href" in (work / "assets/site.js").read_text())
 
 print(f"\n{len(FAIL)} failures")
