@@ -65,7 +65,7 @@ def footer(prefix):
     nav = "".join(f'<li><a href="{prefix}{s}/">{n}</a></li>' for s, n in NAV)
     net = "".join(f"<li><strong>{n}</strong><span>{r}</span></li>" for n, r in NETWORK)
     return f'''<footer class="site-footer"><div class="wrap footer-grid">
-<div><a class="brand" href="{home}"><span class="brand-mark" aria-hidden="true"><img class="logo-dark" src="{prefix}assets/logo-dark.webp" alt="" width="1090" height="1165"><img class="logo-light" src="{prefix}assets/logo-light.webp" alt="" width="1165" height="1165"></span><span class="brand-text">SwiftHaul<small>Transport &amp; Distribution</small></span></a>
+<div><a class="brand" href="{home}"><span class="brand-text">SwiftHaul<small>Transport &amp; Distribution</small></span></a>
 <p>Planned transport and distribution for Bangladesh. Live service details stay Not stated until confirmed.</p><div class="footer-status"><span>Planning stage</span><span>Coverage: Not stated</span><span>Prices: Not stated</span></div></div>
 <nav aria-label="Footer"><h2>Explore</h2><ul>{nav}<li><a href="{prefix}about/">About</a></li><li><a href="{prefix}contact/">Contact</a></li></ul></nav>
 <div><h2>Network</h2><ul class="network">{net}</ul>
