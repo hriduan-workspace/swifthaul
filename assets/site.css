@@ -102,6 +102,11 @@ h3{margin:.7rem 0 .35rem;font-size:1.06rem}.lede{font-size:clamp(1.02rem,1.6vw,1
 .network span{color:var(--muted);text-align:right}
 .share-btn{min-height:40px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);border-radius:999px;padding:.4rem .9rem;cursor:pointer;font-weight:700}
 .footer-base{display:flex;justify-content:space-between;gap:.8rem;flex-wrap:wrap;border-top:1px solid var(--border);margin-top:1.25rem;padding-top:.85rem}
+.footer-grid nav ul{display:grid;grid-template-columns:1fr 1fr;gap:.1rem 1rem}
+.footer-status{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.8rem}
+.footer-status span{border:1px solid var(--border);border-radius:999px;padding:.28rem .65rem;font-size:.8rem;color:var(--muted)}
+@media(max-width:1024px){.footer-grid>div:last-child{grid-column:1/-1}.network{display:grid;grid-template-columns:1fr 1fr;gap:0 1.6rem}}
+@media(max-width:640px){.network{grid-template-columns:1fr}}
 @media(max-width:1180px){.site-nav{gap:.95rem}.cards,.flows{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:1024px){.hero-grid,.split,.strip-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}.hero-side{min-height:460px}}
 @media(max-width:900px){.header-in{flex-wrap:wrap;padding:.7rem 0;gap:.6rem}.nav-toggle{display:block;margin-left:auto}

@@ -66,7 +66,7 @@ def footer(prefix):
     net = "".join(f"<li><strong>{n}</strong><span>{r}</span></li>" for n, r in NETWORK)
     return f'''<footer class="site-footer"><div class="wrap footer-grid">
 <div><a class="brand" href="{home}"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 44 44"><path d="M8 30c8-16 20-4 28-16" fill="none" stroke="#ffb020" stroke-width="6" stroke-linecap="round"/><path d="M8 37c10-7 18-7 28-14" fill="none" stroke="#2dd4ee" stroke-width="4" stroke-linecap="round"/></svg></span><span class="brand-text">SwiftHaul<small>Transport &amp; Distribution</small></span></a>
-<p>Planned transport and distribution for Bangladesh. Live service details stay Not stated until confirmed.</p></div>
+<p>Planned transport and distribution for Bangladesh. Live service details stay Not stated until confirmed.</p><div class="footer-status"><span>Planning stage</span><span>Coverage: Not stated</span><span>Prices: Not stated</span></div></div>
 <nav aria-label="Footer"><h2>Explore</h2><ul>{nav}<li><a href="{prefix}about/">About</a></li><li><a href="{prefix}contact/">Contact</a></li></ul></nav>
 <div><h2>Network</h2><ul class="network">{net}</ul>
 <p class="note">Live sister site links arrive after approval and verification.</p></div>
@@ -413,6 +413,11 @@ h3{margin:.7rem 0 .35rem;font-size:1.06rem}.lede{font-size:clamp(1.02rem,1.6vw,1
 .network span{color:var(--muted);text-align:right}
 .share-btn{min-height:40px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);border-radius:999px;padding:.4rem .9rem;cursor:pointer;font-weight:700}
 .footer-base{display:flex;justify-content:space-between;gap:.8rem;flex-wrap:wrap;border-top:1px solid var(--border);margin-top:1.25rem;padding-top:.85rem}
+.footer-grid nav ul{display:grid;grid-template-columns:1fr 1fr;gap:.1rem 1rem}
+.footer-status{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.8rem}
+.footer-status span{border:1px solid var(--border);border-radius:999px;padding:.28rem .65rem;font-size:.8rem;color:var(--muted)}
+@media(max-width:1024px){.footer-grid>div:last-child{grid-column:1/-1}.network{display:grid;grid-template-columns:1fr 1fr;gap:0 1.6rem}}
+@media(max-width:640px){.network{grid-template-columns:1fr}}
 @media(max-width:1180px){.site-nav{gap:.95rem}.cards,.flows{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:1024px){.hero-grid,.split,.strip-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}.hero-side{min-height:460px}}
 @media(max-width:900px){.header-in{flex-wrap:wrap;padding:.7rem 0;gap:.6rem}.nav-toggle{display:block;margin-left:auto}
