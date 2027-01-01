@@ -25,3 +25,8 @@
 
 - Horizontal overflow guards on every page: overflow-x clip and grid min-width and footer wrap and button wrap.
 - GitHub username renamed to hriduan-workspace. Central base_url updated in config/site.json only. Every canonical and sitemap and robots address regenerated from that single value.
+
+## 2027-01-02 high resolution and accurate map
+
+- Hero images regenerated at 2560x1440. Fleet and warehouse banners regenerated at 2560x1024. Cold chain and city banners upscaled and sharpened to 2560x1024.
+- Bangladesh outline rebuilt from Natural Earth derived boundary data with accurate projected city positions for Dhaka and Sylhet and Rajshahi and Khulna and Chattogram.
